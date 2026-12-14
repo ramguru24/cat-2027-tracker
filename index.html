@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CAT 2027 Study Plan & Tracker</title>
+<meta name="claude:search" content="A personal CAT 2027 MBA entrance exam study planner and action tracker. Shows a phased plan through exam day, a daily habit checklist with streaks, a topic checklist for Quant, VARC and DILR, and a mock test log with a score chart. Similar to a habit tracker or exam prep dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1d2330;--mut:#6a7081;--line:#e3e1d8;--ac:#2f5bea;--ok:#1f9d6b;--warn:#d98a1c;--bad:#d4493f;--q:#2f5bea;--v:#c2541f;--d:#7a3fc0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161c;--card:#1d2028;--tx:#e8eaf0;--mut:#99a0b2;--line:#2c303b;--ac:#6f93ff;--ok:#3cc790;--warn:#f0aa44;--bad:#f07268;--q:#6f93ff;--v:#f08a55;--d:#b58af0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14161c;--card:#1d2028;--tx:#e8eaf0;--mut:#99a0b2;--line:#2c303b;--ac:#6f93ff;--ok:#3cc790;--warn:#f0aa44;--bad:#f07268;--q:#6f93ff;--v:#f08a55;--d:#b58af0;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:880px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:4px 0 2px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--mut);font-size:13px}
+nav{display:flex;gap:6px;margin:14px 0;overflow-x:auto}
+nav a{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--tx);text-decoration:none;font-size:14px;white-space:nowrap}
+nav a.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{color:var(--mut);font-size:12px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%}
+label.h{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+label.h:last-child{border:0}input[type=checkbox]{width:19px;height:19px;accent-color:var(--ac)}
+input,select,textarea,button{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+button{cursor:pointer;background:var(--ac);color:#fff;border-color:var(--ac)}button.s{background:none;color:var(--mut);border-color:var(--line);padding:3px 8px;font-size:12px}
+.ph{border-left:4px solid var(--line);padding:6px 0 6px 12px;margin-bottom:10px}.ph.cur{border-color:var(--ac)}.ph .t{font-weight:600}
+ul{margin:6px 0 0;padding-left:18px}li{margin:2px 0}
+.tp{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);gap:8px}
+.tp:last-child{border:0}.pill{border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;min-width:96px;text-align:center;cursor:pointer;background:var(--bg);color:var(--tx)}
+.s1{background:var(--warn);color:#fff;border-color:var(--warn)}.s2{background:var(--ac);color:#fff;border-color:var(--ac)}.s3{background:var(--ok);color:#fff;border-color:var(--ok)}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.fm input{width:100%}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.sec{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;margin:12px 0 2px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>🎯 CAT 2027 Tracker</h1>
+<div class="sub" id="hd"></div>
+<nav id="nav"></nav>
+<main id="m"></main>
+<p class="sub">Your data is saved in this browser only. Use the Backup box on the Mocks tab to keep a copy.</p>
+</div>
+<script>
+var K='cat2027',EXAM=new Date(2027,10,28),S={topics:{},mocks:[],days:{}};
+try{var r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.prac=S.prac||[];S.errs=S.errs||[];
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function key(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var TODAY=new Date(),TK=key(TODAY);
+var PH=[
+{n:'1. Foundation',a:new Date(2026,11,16),b:new Date(2027,2,31),f:'Learn every topic from scratch. Build reading habit. No mocks yet.',l:['Quant: finish all basics in order (Arithmetic, Algebra, Number Systems, Geometry, Modern Math)','VARC: read 30–45 min daily (editorials, essays, long-form); 1 RC passage a day','DILR: learn set types, solve 1–2 easy sets a day','Start an error log from day one']},
+{n:'2. Strengthen',a:new Date(2027,3,1),b:new Date(2027,6,31),f:'Topic-wise practice at CAT level, timed sectionals, fix weak areas.',l:['Quant: 40–60 mixed questions a day, review by topic','VARC: 2–3 RCs a day timed, plus para-jumbles and summary sets','DILR: 1 full 4-set sectional per week, 2–3 sets on other days','Take 1 sectional test every week, spend 2x the test time on analysis']},
+{n:'3. Mock Season',a:new Date(2027,7,1),b:new Date(2027,9,31),f:'Full-length mocks, strategy, stamina, analysis.',l:['2 full mocks a week (Sat or Sun, same time as CAT slot)','Analysis within 24 hours: wrong, skipped and slow questions','Tune section strategy: question selection, skip rules, time splits','Use weekdays to patch the weaknesses mocks reveal']},
+{n:'4. Final Sprint',a:new Date(2027,10,1),b:new Date(2027,10,27),f:'Revise, stay sharp, protect health. No new topics.',l:['1 mock every 3–4 days, last one 3–4 days before the exam','Revise formula sheet and error log daily','Sleep on exam-slot schedule, light practice only in the final 3 days','Plan exam-day logistics, centre visit, documents']}];
+var WK=[['Mon','Quant (new topic or practice)'],['Tue','DILR sets + VARC RCs'],['Wed','Quant + VARC'],['Thu','DILR sets + Quant revision'],['Fri','VARC + light Quant'],['Sat','Sectional test or mock + analysis'],['Sun','Analysis, error log, weekly review, rest half the day']];
+var HB=[['v','VARC: read 30+ min and solve 1+ RC'],['q','Quant: 60+ min focused practice'],['d','DILR: solve at least 2 sets'],['e','Updated error log / revised 5 old mistakes']];
+var TP=[
+['Quant','q',['Percentages','Profit, loss & discount','Ratio, proportion & variation','Time, speed & distance','Time & work','Averages, mixtures & alligation','Simple & compound interest','Linear & quadratic equations','Inequalities & modulus','Functions & graphs','Logarithms, surds & indices','Progressions (AP, GP, HP)','Divisibility, remainders & cyclicity','Factors, HCF & LCM','Base systems & number properties','Triangles & polygons','Circles & coordinate geometry','Mensuration','Permutation & combination','Probability','Set theory & Venn diagrams']],
+['VARC','v',['RC: inference & tone questions','RC: main idea & structure','RC: different genres (science, humanities, economics)','Para-jumbles','Para-summary','Odd sentence out','Vocabulary in context & grammar basics','Reading speed & retention habit']],
+['DILR','d',['Tables & bar/line/pie charts','Caselets','Venn & set-based DI','Linear & circular arrangements','Selection & grouping','Games & tournaments','Networks & routes','Scheduling & allocation','Binary logic & puzzles','Set selection speed (choosing which sets to attempt)']]];
+function daysLeft(){return Math.max(0,Math.ceil((EXAM-TODAY)/864e5))}
+function curPh(){for(var i=0;i<PH.length;i++)if(TODAY>=PH[i].a&&TODAY<=new Date(PH[i].b.getTime()+864e5-1))return i;return TODAY<PH[0].a?0:PH.length-1}
+function streak(){var d=new Date(TODAY),n=0;function ok(x){var r=S.days[key(x)];return r&&r.h&&Object.keys(r.h).some(function(k){return r.h[k]})}
+if(!ok(d))d.setDate(d.getDate()-1);while(ok(d)){n++;d.setDate(d.getDate()-1)}return n}
+function weekHours(){var t=0;for(var i=0;i<7;i++){var d=new Date(TODAY);d.setDate(d.getDate()-i);var r=S.days[key(d)];if(r&&r.hr)t+=+r.hr}return Math.round(t*10)/10}
+function prog(sec){var n=sec[2].length,s=0;sec[2].forEach(function(t){s+=S.topics[sec[0]+':'+t]||0});return Math.round(100*s/(3*n))}
+var TABS=[['today','Today'],['plan','Plan'],['topics','Topics'],['practice','Practice'],['errors','Error Log'],['mocks','Mocks']];
+function tab(){var h=location.hash.slice(1);return TABS.some(function(t){return t[0]===h})?h:'today'}
+function render(){
+ var t=tab(),p=PH[curPh()];
+ document.getElementById('hd').textContent=daysLeft()+' days to CAT 2027 (assumed Sun, 28 Nov 2027) · Phase: '+p.n;
+ document.getElementById('nav').innerHTML=TABS.map(function(x){return '<a href="#'+x[0]+'" class="'+(x[0]===t?'on':'')+'">'+x[1]+'</a>'}).join('');
+ document.getElementById('m').innerHTML=({today:vToday,plan:vPlan,topics:vTopics,practice:vPractice,errors:vErrors,mocks:vMocks})[t]();
+}
+function vToday(){
+ var r=S.days[TK]||{h:{},hr:''},p=PH[curPh()],done=HB.filter(function(h){return r.h&&r.h[h[0]]}).length;
+ var h='<div class="g"><div class="card stat"><b>'+daysLeft()+'</b><span>days left</span></div><div class="card stat"><b>'+streak()+'</b><span>day streak</span></div><div class="card stat"><b>'+weekHours()+'h</b><span>studied, last 7 days</span></div><div class="card stat"><b>'+S.mocks.length+'</b><span>mocks taken</span></div><div class="card stat"><b>'+due().length+'</b><span><a href="#errors" style="color:var(--ac)">mistakes due for revisit</a></span></div></div>';
+ h+='<div class="card"><h2>Today’s actions ('+done+'/'+HB.length+')</h2>'+HB.map(function(x){return '<label class="h"><input type="checkbox" '+(r.h&&r.h[x[0]]?'checked':'')+' onchange="tg(\''+x[0]+'\',this.checked)"> '+x[1]+'</label>'}).join('')+'<div style="margin-top:10px">Hours studied today: <input type="number" min="0" max="16" step="0.5" style="width:80px" value="'+esc(r.hr||'')+'" onchange="hrs(this.value)"></div></div>';
+ h+='<div class="card"><h2>Current focus: '+p.n+'</h2><div class="sub">'+p.f+'</div><ul>'+p.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>';
+ h+='<div class="card"><h2>Topic progress</h2>'+TP.map(function(s){var v=prog(s);return '<div>'+s[0]+' · '+v+'%</div><div class="bar"><i style="width:'+v+'%;background:var(--'+s[1]+')"></i></div>'}).join('')+'</div>';
+ return h}
+function tg(k,v){S.days[TK]=S.days[TK]||{h:{},hr:''};S.days[TK].h[k]=v;save();render()}
+function hrs(v){S.days[TK]=S.days[TK]||{h:{},hr:''};S.days[TK].hr=v;save();render()}
+function vPlan(){
+ var c=curPh(),h='<div class="card"><h2>Roadmap to exam day</h2>'+PH.map(function(p,i){return '<div class="ph '+(i===c?'cur':'')+'"><div class="t">'+p.n+(i===c?' · you are here':'')+'</div><div class="sub">'+p.a.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' to '+p.b.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+'</div><div>'+p.f+'</div><ul>'+p.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul></div>'}).join('')+'</div>';
+ h+='<div class="card"><h2>Weekly template</h2><div class="sub">Assumes about 2–3 hours on weekdays and 5–6 hours on weekends. Scale it to your schedule.</div><table>'+WK.map(function(w){return '<tr><td><b>'+w[0]+'</b></td><td style="white-space:normal">'+w[1]+'</td></tr>'}).join('')+'</table></div>';
+ h+='<div class="card"><h2>Section targets for exam day</h2><ul><li>Attempt about 14–16 of 22 questions per section with 85%+ accuracy beats attempting everything.</li><li>Sections are 40 minutes each; practice with a hard stop from phase 2 onward.</li><li>Review your error log every Sunday: patterns matter more than single mistakes.</li></ul></div>';
+ return h}
+function vTopics(){
+ return TP.map(function(s){return '<div class="card"><h2 style="color:var(--'+s[1]+')">'+s[0]+' · '+prog(s)+'%</h2>'+s[2].map(function(t){var k=s[0]+':'+t,v=S.topics[k]||0;return '<div class="tp"><span>'+t+'</span><span class="pill s'+v+'" onclick="cy(this.dataset.k)" data-k="'+esc(k)+'">'+['Not started','Learning','Practiced','Revised'][v]+'</span></div>'}).join('')+'</div>'}).join('')+'<p class="sub">Tap a status to move it forward: Not started → Learning → Practiced → Revised.</p>'}
+function cy(k){S.topics[k]=((S.topics[k]||0)+1)%4;save();render()}
+function vMocks(){
+ var m=S.mocks,h='<div class="card"><h2>Log a mock</h2><div class="fm"><input id="mn" placeholder="Mock name"><input id="md" type="date" value="'+TK+'"><input id="mv" type="number" placeholder="VARC marks"><input id="mdi" type="number" placeholder="DILR marks"><input id="mq" type="number" placeholder="QA marks"><input id="mp" type="number" placeholder="Percentile"></div><textarea id="mw" rows="2" style="width:100%;margin-top:8px" placeholder="Key mistakes / what to fix"></textarea><div style="margin-top:8px"><button onclick="am()">Add mock</button></div></div>';
+ if(m.length){
+  var pts=m.map(function(x){return x.v+x.d+x.q}),mx=Math.max.apply(null,pts.concat([60])),W=600,H=160,
+  xy=pts.map(function(v,i){return [30+i*(W-50)/Math.max(1,pts.length-1),H-20-(v/mx)*(H-40)]});
+  h+='<div class="card"><h2>Total score trend</h2><div class="tw"><svg viewBox="0 0 '+W+' '+H+'" width="100%" style="min-width:300px"><polyline fill="none" stroke="var(--ac)" stroke-width="2.5" points="'+xy.map(function(p){return p.join(',')}).join(' ')+'"/>'+xy.map(function(p,i){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="var(--ac)"/><text x="'+p[0]+'" y="'+(p[1]-8)+'" font-size="11" text-anchor="middle" fill="var(--mut)">'+pts[i]+'</text>'}).join('')+'</svg></div></div>';
+  h+='<div class="card tw"><h2>History</h2><table><tr><th>Date</th><th>Mock</th><th>VARC</th><th>DILR</th><th>QA</th><th>Total</th><th>%ile</th><th></th></tr>'+m.map(function(x,i){return '<tr><td>'+esc(x.dt)+'</td><td>'+esc(x.n)+'</td><td>'+x.v+'</td><td>'+x.d+'</td><td>'+x.q+'</td><td><b>'+(x.v+x.d+x.q)+'</b></td><td>'+esc(x.p||'–')+'</td><td><button class="s" onclick="dm('+i+')">Delete</button></td></tr>'+(x.w?'<tr><td colspan="8" class="sub" style="white-space:normal">'+esc(x.w)+'</td></tr>':'')}).join('')+'</table></div>'}
+ h+='<div class="card"><h2>Backup</h2><textarea id="bk" rows="3" style="width:100%" placeholder="Backup text appears here. Paste a saved backup here to restore."></textarea><div style="margin-top:8px"><button class="s" onclick="ex()">Show my backup</button> <button class="s" onclick="im()">Restore from box</button></div></div>';
+ return h}
+function g(id){return document.getElementById(id).value}
+function am(){S.mocks.push({n:g('mn')||'Mock '+(S.mocks.length+1),dt:g('md'),v:+g('mv')||0,d:+g('mdi')||0,q:+g('mq')||0,p:g('mp'),w:g('mw')});S.mocks.sort(function(a,b){return a.dt<b.dt?-1:1});save();render()}
+function dm(i){S.mocks.splice(i,1);save();render()}
+function ex(){var b=document.getElementById('bk');b.value=JSON.stringify(S);b.select()}
+function im(){try{var o=JSON.parse(document.getElementById('bk').value);if(o&&o.topics&&o.mocks&&o.days){S=o;S.prac=S.prac||[];S.errs=S.errs||[];save();render()}}catch(e){}}
+var PS=0;
+function acc(a,c){return a?Math.round(1000*c/a)/10:0}
+function ah(a,c){if(!a)return '–';var v=acc(a,c);return '<b style="color:var(--'+(v>=85?'ok':v>=70?'warn':'bad')+')">'+v+'%</b>'}
+function topt(i){return ['Mixed / sectional'].concat(TP[i][2]).map(function(t){return '<option>'+esc(t)+'</option>'}).join('')}
+function ft(){PS=document.getElementById('ps').selectedIndex;document.getElementById('pt').innerHTML=topt(PS)}
+function vPractice(){
+ var P=S.prac,sum={},tm={};
+ P.forEach(function(x){var s=sum[x.s]=sum[x.s]||{a:0,c:0};s.a+=x.a;s.c+=x.c;var k=x.s+'|'+x.t,t=tm[k]=tm[k]||{s:x.s,t:x.t,a:0,c:0};t.a+=x.a;t.c+=x.c});
+ var h='<div class="card"><h2>Log a practice session</h2><div class="fm"><input id="pd" type="date" value="'+TK+'"><select id="ps" onchange="ft()">'+TP.map(function(s,i){return '<option'+(i===PS?' selected':'')+'>'+s[0]+'</option>'}).join('')+'</select><select id="pt">'+topt(PS)+'</select><input id="pa" type="number" min="0" placeholder="Attempted"><input id="pc" type="number" min="0" placeholder="Correct"></div><div style="margin-top:8px"><button onclick="ap()">Add</button> <span class="sub" id="pe">Wrong = attempted − correct</span></div></div>';
+ h+='<div class="g">'+TP.map(function(s){var v=sum[s[0]]||{a:0,c:0};return '<div class="card"><div class="sec" style="color:var(--'+s[1]+')">'+s[0]+'</div><div class="stat"><b>'+ah(v.a,v.c)+'</b><span>'+v.a+' attempted · '+v.c+' correct · '+(v.a-v.c)+' wrong</span></div></div>'}).join('')+'</div>';
+ var all=P.reduce(function(r,x){r.a+=x.a;r.c+=x.c;return r},{a:0,c:0});
+ h+='<div class="card"><b>Overall:</b> '+all.a+' attempted, '+all.c+' correct, '+(all.a-all.c)+' wrong, accuracy '+ah(all.a,all.c)+'<div class="sub">Aim for 85%+ accuracy; below 70% means slow down and fix concepts first.</div></div>';
+ var rows=Object.keys(tm).map(function(k){return tm[k]}).sort(function(a,b){return acc(a.a,a.c)-acc(b.a,b.c)});
+ if(rows.length){h+='<div class="card tw"><h2>By topic (weakest first)</h2><table><tr><th>Section</th><th>Topic</th><th>Attempted</th><th>Correct</th><th>Wrong</th><th>Accuracy</th></tr>'+rows.map(function(x){return '<tr><td>'+esc(x.s)+'</td><td>'+esc(x.t)+'</td><td>'+x.a+'</td><td>'+x.c+'</td><td>'+(x.a-x.c)+'</td><td>'+ah(x.a,x.c)+'</td></tr>'}).join('')+'</table></div>';
+  h+='<div class="card tw"><h2>Recent sessions</h2><table><tr><th>Date</th><th>Section</th><th>Topic</th><th>Att.</th><th>Cor.</th><th>Wrong</th><th>Acc.</th><th></th></tr>'+P.map(function(x,i){return {x:x,i:i}}).reverse().slice(0,20).map(function(o){var x=o.x;return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.s)+'</td><td>'+esc(x.t)+'</td><td>'+x.a+'</td><td>'+x.c+'</td><td>'+(x.a-x.c)+'</td><td>'+ah(x.a,x.c)+'</td><td><button class="s" onclick="dp('+o.i+')">Delete</button></td></tr>'}).join('')+'</table></div>'}
+ return h}
+function ap(){var a=+g('pa'),c=+g('pc'),e=document.getElementById('pe');
+ if(!(a>0)||c<0||c>a){e.textContent='Enter attempted > 0 and correct between 0 and attempted.';return}
+ S.prac.push({d:g('pd'),s:g('ps'),t:g('pt'),a:a,c:c});S.prac.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});save();render()}
+function dp(i){S.prac.splice(i,1);save();render()}
+var RS=['Concept gap','Calculation error','Misread question','Time pressure','Guessed / skipped','Silly mistake','Option trap'],ES=0;
+function ad(s,n){var p=s.split('-');return key(new Date(+p[0],p[1]-1,+p[2]+n))}
+function eft(){ES=document.getElementById('es').selectedIndex;document.getElementById('et').innerHTML=topt(ES)}
+function due(){return S.errs.filter(function(e){return !e.m&&e.rv<=TK})}
+function vErrors(){
+ var E=S.errs,dd=due(),h='<div class="card"><h2>Add a mistake</h2><div class="fm"><input id="ed" type="date" value="'+TK+'"><select id="es" onchange="eft()">'+TP.map(function(s,i){return '<option'+(i===ES?' selected':'')+'>'+s[0]+'</option>'}).join('')+'</select><select id="et">'+topt(ES)+'</select><select id="er">'+RS.map(function(r){return '<option>'+r+'</option>'}).join('')+'</select></div><input id="eq" placeholder="Question / source (e.g. Chapter 5, Q23)" style="width:100%;margin-top:8px"><textarea id="ef" rows="2" style="width:100%;margin-top:8px" placeholder="Correct approach, in a line or two"></textarea><div style="margin-top:8px"><button onclick="ae()">Add to log</button> <span class="sub" id="ee">First revisit is set for 7 days later.</span></div></div>';
+ h+='<div class="card"><h2>Due for revisit ('+dd.length+')</h2>'+(dd.length?dd.map(function(e){return '<div class="tp" style="align-items:flex-start"><div><b>'+esc(e.s)+' · '+esc(e.t)+'</b> <span class="sub">('+esc(e.r)+')</span><div>'+esc(e.q||'')+'</div><div class="sub">Approach: '+esc(e.f||'–')+'</div></div><div style="display:flex;gap:6px;flex-shrink:0"><button class="s" onclick="rv('+e.id+',1)">Solved ✓</button><button class="s" onclick="rv('+e.id+',0)">Missed</button></div></div>'}).join(''):'<div class="sub">Nothing due right now.</div>')+'<div class="sub" style="margin-top:8px">Re-solve without looking at the answer. Solved twice in a row marks it mastered; Missed brings it back in 3 days.</div></div>';
+ if(E.length){
+  var cnt={};E.forEach(function(e){cnt[e.r]=(cnt[e.r]||0)+1});var mx=Math.max.apply(null,Object.keys(cnt).map(function(k){return cnt[k]}));
+  h+='<div class="card"><h2>Why you lose marks</h2>'+Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]}).map(function(k){return '<div>'+esc(k)+' · '+cnt[k]+'</div><div class="bar"><i style="width:'+Math.round(100*cnt[k]/mx)+'%;background:var(--bad)"></i></div>'}).join('')+'<div class="sub">Review this every Sunday. The top reason is your first thing to fix.</div></div>';
+  h+='<div class="card tw"><h2>All entries ('+E.length+')</h2><table><tr><th>Date</th><th>Section</th><th>Topic</th><th>Reason</th><th>Status</th><th></th></tr>'+E.slice().reverse().slice(0,40).map(function(e){return '<tr><td>'+esc(e.d)+'</td><td>'+esc(e.s)+'</td><td>'+esc(e.t)+'</td><td>'+esc(e.r)+'</td><td>'+(e.m?'Mastered':'Next: '+esc(e.rv))+'</td><td><button class="s" onclick="de('+e.id+')">Delete</button></td></tr>'}).join('')+'</table></div>'}
+ return h}
+function ae(){var q=g('eq').trim(),f=g('ef').trim(),m=document.getElementById('ee');
+ if(!q&&!f){m.textContent='Add the question/source or the correct approach.';return}
+ S.errs.push({id:Date.now(),d:g('ed'),s:g('es'),t:g('et'),r:g('er'),q:q,f:f,rv:ad(g('ed'),7),n:0,m:false});save();render()}
+function rv(id,ok){S.errs.forEach(function(e){if(e.id===id){if(ok){e.n=(e.n||0)+1;if(e.n>=2)e.m=true;else e.rv=ad(TK,14)}else{e.n=0;e.rv=ad(TK,3)}}});save();render()}
+function de(id){S.errs=S.errs.filter(function(e){return e.id!==id});save();render()}
+window.addEventListener('hashchange',render);render();
+</script>
+</body>
+</html>
